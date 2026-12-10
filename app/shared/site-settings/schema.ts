@@ -117,7 +117,7 @@ export const DEFAULTS: SiteSettings = {
   },
   tracking: {
     gtm: { enabled: false, id: "" },
-    ga4: { enabled: false, id: "" },
+    ga4: { enabled: true, id: "G-B2XT3383Q3" },
     metaPixel: { enabled: false, id: "" },
     googleAds: { enabled: true, id: "AW-314681422", conversionLabel: "QQ2zCM7U_YUcEM7QhpYB" },
     stape: { enabled: false, url: "" },
@@ -161,6 +161,8 @@ export function normalizeSettings(input: unknown, base: SiteSettings = DEFAULTS)
   const group = <K extends keyof TrackingSettings>(key: K) =>
     (t[key] && typeof t[key] === "object" ? t[key] : {}) as Record<string, any>;
   const tb = base.tracking;
+  // Older saved settings have an empty GA4 ID; give them the new site default.
+  const storedGa4Id = str(group("ga4").id, "", 40).trim();
 
   return {
     seo: {
@@ -202,7 +204,7 @@ export function normalizeSettings(input: unknown, base: SiteSettings = DEFAULTS)
     },
     tracking: {
       gtm: { enabled: bool(group("gtm").enabled, tb.gtm.enabled), id: str(group("gtm").id, tb.gtm.id, 40).trim() },
-      ga4: { enabled: bool(group("ga4").enabled, tb.ga4.enabled), id: str(group("ga4").id, tb.ga4.id, 40).trim() },
+      ga4: storedGa4Id ? { enabled: bool(group("ga4").enabled, tb.ga4.enabled), id: storedGa4Id } : { ...tb.ga4 },
       metaPixel: { enabled: bool(group("metaPixel").enabled, tb.metaPixel.enabled), id: str(group("metaPixel").id, tb.metaPixel.id, 40).trim() },
       googleAds: {
         enabled: bool(group("googleAds").enabled, tb.googleAds.enabled),
