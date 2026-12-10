@@ -65,7 +65,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     verification: {
       google: seo.gscVerification || undefined,
-      other: seo.bingVerification ? { "msvalidate.01": seo.bingVerification } : undefined,
+      other: {
+        "business-profile-verification": "0iXIPSlPFAAOt30IJWQIskF-_9Qx8aj1hib6KN6qPoM",
+        ...(seo.bingVerification ? { "msvalidate.01": seo.bingVerification } : {}),
+      },
     },
   };
 }

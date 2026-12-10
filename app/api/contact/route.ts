@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isBrevoConfigured, sendBrevoEmail } from "@/app/shared/email/brevo";
+import {
+  isBrevoConfigured,
+  missingBrevoConfig,
+  sendBrevoEmail,
+} from "@/app/shared/email/brevo";
 import { rateLimit, requireSameOrigin } from "@/app/shared/intake/security";
 import { isSmsConfigured, sendBrevoSms } from "@/app/shared/sms/brevo";
 
@@ -28,7 +32,10 @@ export async function POST(request: NextRequest) {
 
   try {
     if (!isBrevoConfigured()) {
-      console.error("Contact form email delivery is not configured.");
+      console.error(
+        "Contact form email delivery is not configured; missing:",
+        missingBrevoConfig().join(", "),
+      );
       return NextResponse.json(
         {
           error: "The contact form is temporarily unavailable. Please call us.",

@@ -20,7 +20,7 @@ owner session layer access only through server-side routes.
 
 ## 2. Configure patient email safely
 
-Set the existing `BREVO_SMTP_*` variables, then enable `CARE_EMAILS_ENABLED=true`
+Set `BREVO_API_KEY` (or the `BREVO_SMTP_*` variables), then enable `CARE_EMAILS_ENABLED=true`
 only after the SMTP provider and account are approved for patient communications.
 The switch is separate from contact-form email so a normal website deployment
 cannot accidentally start sending patient messages.
